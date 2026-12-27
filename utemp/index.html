@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>UTEMP API: entregas y notas universitarias</title>
+<meta name="description" content="En un sistema de notas no basta con saber quién entró. Hay que saber de quién es cada registro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://esteban-jgs.github.io/utemp/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://esteban-jgs.github.io/utemp/">
+<meta property="og:title" content="UTEMP API: entregas y notas universitarias">
+<meta property="og:description" content="En un sistema de notas no basta con saber quién entró. Hay que saber de quién es cada registro.">
+<meta property="og:image" content="https://esteban-jgs.github.io/img/og-utemp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/caslon-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<noscript><style>figure:not(:has(img)),#idioma{display:none!important}</style></noscript>
+</head>
+<body class="interior" data-title-es="UTEMP API: entregas y notas universitarias" data-title-en="UTEMP API: university coursework and grades">
+<a class="saltar" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<nav id="menu" aria-label="Principal"><a class="yo" href="../">Esteban Granados</a><a href="../#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a><a href="../#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="../#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a><button id="idioma" type="button"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button></nav>
+<header class="portada">
+  <h1 style="view-transition-name:t-utemp">UTEMP API</h1>
+  <div class="datos"><p class="que"><span lang="es">Entregas y notas universitarias.</span><span lang="en">University coursework and grades.</span></p><dl class="ficha"><div><dt><span lang="es">Mi parte</span><span lang="en">My part</span></dt><dd><span lang="es">Datos, lógica y seguridad</span><span lang="en">Data, logic and security</span></dd></div><div><dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">3 personas, 2024 y 2026</span><span lang="en">3 people, 2024 and 2026</span></dd></div><div><dt><span lang="es">Con</span><span lang="en">With</span></dt><dd>Java 21, Spring Boot, PostgreSQL</dd></div></dl><p class="ir"><a href="https://github.com/esteban-jgs/utemp-api"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></p></div>
+</header>
+<main id="contenido">
+<figure class="lamina"><div class="dos"><div class="marco sesion" translate="no"><p><span class="quien">student1</span> GET /grades/submissions/1/grades</p><p class="res"><b>200</b> { "grade": 95.0, "state": "FINALIZED" }</p><p><span class="quien">student1</span> GET /grades/submissions/2/grades</p><p class="res"><b class=mal>403</b> { "message": "Access denied" }</p><p><span class="quien">admin</span> PUT /users/3</p><p class="res"><b>200</b> { "state": "SUSPENDED" }</p><p><span class="quien">student1</span> GET /grades/submissions/1/grades</p><p class="res"><b class=mal>401</b> { "message": "Account is not active" }</p></div><div class="marco"><img src="../img/utemp-swagger.webp" width="1300" height="697" decoding="async" alt="Rutas de notas en la documentación de la API" data-en="Grade endpoints in the API documentation"></div></div>
+  <figcaption><span lang="es">Respuestas reales: cada estudiante ve solo sus notas, y una cuenta suspendida queda fuera al instante.</span><span lang="en">Real responses: each student sees only their own grades, and a suspended account is out at once.</span></figcaption></figure>
+<section class="problema"><h2><span lang="es">El problema</span><span lang="en">The problem</span></h2><div class="eje"><figure data-f="utemp"><div role="img"></div><figcaption><span lang="es">El sistema. En vino, mi parte.</span><span lang="en">The system. In wine red, my part.</span></figcaption></figure><div class="texto"><p class="voz"><span lang="es">En un sistema de notas no basta con saber quién entró. Hay que saber de quién es cada registro.</span><span lang="en">In a grading system it isn't enough to know who signed in. You have to know who each record belongs to.</span></p><p><span lang="es">Fue un proyecto de curso en equipo. Dos años después volví solo para corregir credenciales, tokens, archivos y acceso por usuario.</span><span lang="en">It was a team course project. Two years later I went back alone to fix credentials, tokens, files and per-user access.</span></p></div></div></section>
+<section><h2><span lang="es">Por dentro</span><span lang="en">Inside</span></h2><figure class="lamina" data-g="modelo" style="margin:0"><div role="img"></div><figcaption><span lang="es">Las tablas principales. En vino, lo que une cada registro con su dueño.</span><span lang="en">The main tables. In wine red, what ties each record to its owner.</span></figcaption></figure></section>
+<section><h2><span lang="es">Tres decisiones</span><span lang="en">Three decisions</span></h2>
+<article class="decision eje"><div class="texto"><h3><span lang="es">Dos preguntas, no una</span><span lang="en">Two questions, not one</span></h3><p><span lang="es">El rol dice qué se puede hacer. La regla del dueño dice sobre cuáles registros. Una entrega la ven quien la hizo, el docente del curso y el administrador.</span><span lang="en">The role says what can be done. The owner rule says on which records. A submission is seen by whoever handed it in, the course teacher and the admin.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">cada regla consulta la base.</span><span lang="en">every rule queries the database.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/utemp-api/blob/854da403e204c2fb5413a4c0555959e445194e3b/UTEMP_Project/src/main/java/org/una/programmingIII/UTEMP_Project/security/AccessRules.java#L60"><span lang="es">Ver el código</span><span lang="en">View the code</span></a><a href="https://github.com/esteban-jgs/utemp-api/blob/854da403e204c2fb5413a4c0555959e445194e3b/UTEMP_Project/src/test/java/org/una/programmingIII/UTEMP_Project/controllers/StudentAccessIntegrationTest.java"><span lang="es">Ver la prueba</span><span lang="en">See the test</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0">@PreAuthorize("hasAuthority('GET_SUBMISSION_GRADES')
+    <b>and @access.canViewSubmission(#submissionId, principal)</b>")
+
+<i>/** The student who handed it in, the teacher, or an admin. */</i>
+return canManageSubmission(submissionId, principal)
+    || submissionRepository.isOwner(submissionId, userId(principal));</pre></div><small>AccessRules.java, GradeController.java</small></div></article>
+<article class="decision eje"><div class="texto"><h3><span lang="es">Un token válido no alcanza</span><span lang="en">A valid token is not enough</span></h3><p><span lang="es">El token dura 15 minutos, pero la cuenta se revisa en cada solicitud. Si alguien la suspende, la siguiente petición ya no entra.</span><span lang="en">The token lasts 15 minutes, but the account is checked on every request. Once it is suspended, the next request is turned away.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">cada solicitud lee al usuario en la base.</span><span lang="en">every request reads the user from the database.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/utemp-api/blob/854da403e204c2fb5413a4c0555959e445194e3b/UTEMP_Project/src/main/java/org/una/programmingIII/UTEMP_Project/security/filters/JwtRequestFilter.java#L53"><span lang="es">Ver el código</span><span lang="en">View the code</span></a><a href="https://github.com/esteban-jgs/utemp-api/blob/854da403e204c2fb5413a4c0555959e445194e3b/UTEMP_Project/src/test/java/org/una/programmingIII/UTEMP_Project/controllers/AccountStateIntegrationTest.java#L38"><span lang="es">Ver la prueba</span><span lang="en">See the test</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0"><i>// Tokens issued before the account was suspended
+// or deactivated stop working right away</i>
+if (!userDetails.isEnabled()) {
+    <b>handleException(response, "Account is not active");</b>
+    return;
+}</pre></div><small>JwtRequestFilter.java</small></div></article>
+<article class="decision eje"><div class="texto"><h3><span lang="es">Calificar después de guardar</span><span lang="en">Grade after saving</span></h3><p><span lang="es">Al terminar la subida, un evento lanza la revisión en otro hilo, y solo cuando la transacción ya cerró. La subida no espera y la revisión siempre encuentra el archivo. La nota es simulada: muestra el flujo.</span><span lang="en">When the upload ends, an event starts the review on another thread, only after the transaction has closed. The upload does not wait and the review always finds the file. The grade is simulated: it shows the flow.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">si la revisión falla, solo queda en los registros.</span><span lang="en">if the review fails, only the logs know.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/utemp-api/blob/854da403e204c2fb5413a4c0555959e445194e3b/UTEMP_Project/src/main/java/org/una/programmingIII/UTEMP_Project/services/autoReview/AutoReviewServiceImplementation.java#L81"><span lang="es">Ver el código</span><span lang="en">View the code</span></a><a href="https://github.com/esteban-jgs/utemp-api/blob/854da403e204c2fb5413a4c0555959e445194e3b/UTEMP_Project/src/test/java/org/una/programmingIII/UTEMP_Project/controllers/AutoReviewIntegrationTest.java"><span lang="es">Ver la prueba</span><span lang="en">See the test</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0">@Async("taskExecutor")
+<b>@TransactionalEventListener(phase = AFTER_COMMIT)</b>
+@Transactional(propagation = REQUIRES_NEW)
+public void onSubmissionFileUploaded(
+        SubmissionFileUploadedEvent event)</pre></div><small>AutoReviewServiceImplementation.java</small></div></article>
+</section>
+<a class="sigue" href="../kaizen/"><span><span lang="es">Siguiente</span><span lang="en">Next</span></span><strong>KaizenLang</strong></a>
+<section id="contacto-utemp" class="contacto"><h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2><div class="fin"><a class="correo" href="mailto:esteban.j.granados@gmail.com">esteban.j.granados@gmail.com</a>
+<p class="ir"><a href="https://github.com/esteban-jgs">GitHub</a><a href="https://www.linkedin.com/in/esteban-granados-sibaja/">LinkedIn</a></p></div></section>
+</main>
+<script src="../pagina.js"></script>
+</body>
+</html>

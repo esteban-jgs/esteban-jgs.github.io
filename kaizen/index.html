@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>KaizenLang: un lenguaje de programación propio</title>
+<meta name="description" content="Para la computadora, un programa es solo texto. Hay que partirlo en palabras, armar las frases, revisar que tengan sentido y ejecutarlas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://esteban-jgs.github.io/kaizen/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://esteban-jgs.github.io/kaizen/">
+<meta property="og:title" content="KaizenLang: un lenguaje de programación propio">
+<meta property="og:description" content="Para la computadora, un programa es solo texto. Hay que partirlo en palabras, armar las frases, revisar que tengan sentido y ejecutarlas.">
+<meta property="og:image" content="https://esteban-jgs.github.io/img/og-kaizen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/caslon-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<noscript><style>figure:not(:has(img)),#idioma{display:none!important}</style></noscript>
+</head>
+<body class="interior" data-title-es="KaizenLang: un lenguaje de programación propio" data-title-en="KaizenLang: a programming language of our own">
+<a class="saltar" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<nav id="menu" aria-label="Principal"><a class="yo" href="../">Esteban Granados</a><a href="../#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a><a href="../#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="../#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a><button id="idioma" type="button"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button></nav>
+<header class="portada">
+  <h1 style="view-transition-name:t-kaizen">KaizenLang</h1>
+  <div class="datos"><p class="que"><span lang="es">Un lenguaje de programación propio.</span><span lang="en">A programming language of our own.</span></p><dl class="ficha"><div><dt><span lang="es">Mi parte</span><span lang="en">My part</span></dt><dd><span lang="es">El núcleo completo</span><span lang="en">The whole core</span></dd></div><div><dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">2 personas, 2025</span><span lang="en">2 people, 2025</span></dd></div><div><dt><span lang="es">Con</span><span lang="en">With</span></dt><dd>C#, .NET 9, Blazor WebAssembly</dd></div></dl><p class="ir"><a href="https://kaizen-project-xi.vercel.app"><span lang="es">Probarlo</span><span lang="en">Try it</span></a><a href="https://github.com/esteban-jgs/kaizen-project"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></p></div>
+</header>
+<main id="contenido">
+<figure class="lamina"><div class="marco"><picture><source media="(max-width:700px)" srcset="../img/kaizen-salida.webp" width="900" height="865"><img src="../img/kaizen-playground.webp" width="2200" height="1409" decoding="async" alt="Un programa en KaizenLang dibuja un triángulo de Sierpinski" data-en="A KaizenLang program draws a Sierpinski triangle"></picture></div>
+  <figcaption><span lang="es">Un triángulo de Sierpinski escrito en KaizenLang.</span><span lang="en">A Sierpinski triangle written in KaizenLang.</span></figcaption></figure>
+<section class="problema"><h2><span lang="es">El problema</span><span lang="en">The problem</span></h2><div class="eje"><figure data-f="kaizen"><div role="img"></div><figcaption><span lang="es">El sistema. En vino, mi parte.</span><span lang="en">The system. In wine red, my part.</span></figcaption></figure><div class="texto"><p class="voz"><span lang="es">Para la computadora, un programa es solo texto. Hay que partirlo en palabras, armar las frases, revisar que tengan sentido y ejecutarlas.</span><span lang="en">To a computer, a program is just text. Someone has to split it into words, put the sentences together, check that they make sense and run them.</span></p><p><span lang="es">Los bloques abren con <em>ying</em> y cierran con <em>yang</em>. Debajo hay tipos, funciones, arreglos y recursión.</span><span lang="en">Blocks open with <em>ying</em> and close with <em>yang</em>. Underneath there are types, functions, arrays and recursion.</span></p></div></div></section>
+<section><h2><span lang="es">Por dentro</span><span lang="en">Inside</span></h2><figure class="lamina" data-g="arbol" style="margin:0"><div role="img"></div><figcaption><span lang="es">El árbol que arma mi parser con <span class="nb">return n * factorial(n - 1)</span>. En vino, la llamada recursiva.</span><span lang="en">The tree my parser builds from <span class="nb">return n * factorial(n - 1)</span>. In wine red, the recursive call.</span></figcaption></figure></section>
+<section><h2><span lang="es">Tres decisiones</span><span lang="en">Three decisions</span></h2>
+<article class="decision eje"><div class="texto"><h3><span lang="es">El error dice dónde</span><span lang="en">The error says where</span></h3><p><span lang="es">El análisis semántico revisa nombres y tipos antes de ejecutar, y señala la línea y la columna de cada problema.</span><span lang="en">Semantic analysis checks names and types before running anything, and points to the line and column of each problem.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">una función se declara antes de usarla.</span><span lang="en">a function must be declared before it is used.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/kaizen-project/blob/2bc7cf879a60a6d8bee17002eae0d028e69f5300/KaizenLang/src/KaizenLang.Core/Semantic/SemanticAnalyzer.cs"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0">gear total = 10;
+grimoire nombre = "Ana";
+total = nombre;
+output(totl);
+
+<mark>3:1</mark> <b>Tipos incompatibles para asignación:
+    gear y grimoire</b>
+<mark>4:8</mark> <b>Variable 'totl' no declarada</b></pre></div><small><span lang="es">Errores reales del playground</span><span lang="en">Real errors from the playground</span></small></div></article>
+<article class="decision eje"><div class="texto"><h3><span lang="es">Noventa llamadas tumbaban el navegador</span><span lang="en">Ninety calls crashed the browser</span></h3><p><span lang="es">La pila de WebAssembly es mucho más chica que la de escritorio. Medí en qué nivel se caía y puse el tope por debajo: ahora el programa avisa en vez de tumbar la página.</span><span lang="en">WebAssembly's stack is much smaller than the desktop one. I measured the level where it broke and set the limit below it: now the program warns you instead of crashing the page.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">la recursión llega a 40 llamadas en la web y a 100 en el IDE.</span><span lang="en">recursion goes up to 40 calls on the web and 100 in the IDE.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/kaizen-project/blob/2bc7cf879a60a6d8bee17002eae0d028e69f5300/KaizenLang/src/KaizenLang.Core/Interpreter/BrowserLimits.cs#L6"><span lang="es">Ver el código</span><span lang="en">View the code</span></a><a href="https://github.com/esteban-jgs/kaizen-project/blob/2bc7cf879a60a6d8bee17002eae0d028e69f5300/KaizenLang/tools/Tests/RegressionTests.cs#L166"><span lang="es">Ver la prueba</span><span lang="en">See the test</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0"><i>// En otro navegador basado en Chromium se cayó con
+// unos 370 niveles y funcionó con 209, así que los
+// topes quedan por debajo de eso.</i>
+public const int MaxCallDepth = 40;
+<b>public const int MaxNestingDepth = 200;</b></pre></div><small>BrowserLimits.cs</small></div></article>
+<article class="decision eje"><div class="texto"><h3><span lang="es">Un núcleo, tres entradas</span><span lang="en">One core, three ways in</span></h3><p><span lang="es">El IDE de Windows, la web y la consola usan la misma biblioteca. Cada error se corrige una sola vez.</span><span lang="en">The Windows IDE, the web version and the console use the same library. Every bug is fixed once.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">el núcleo no puede depender de ninguna interfaz.</span><span lang="en">the core cannot depend on any interface.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/kaizen-project/tree/2bc7cf879a60a6d8bee17002eae0d028e69f5300/KaizenLang/src"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0"><b>KaizenLang.Core</b>   lexer, parser, semántica, intérprete
+├── KaizenLang.UI       IDE de Windows
+├── KaizenLang.Web      playground en el navegador
+├── tools/QuickRunner   consola
+└── tools/Tests         pruebas</pre></div><small><span lang="es">Todos los proyectos apuntan al mismo núcleo</span><span lang="en">Every project points to the same core</span></small></div></article>
+</section>
+<a class="sigue" href="../artistica/"><span><span lang="es">Siguiente</span><span lang="en">Next</span></span><strong>ArtísTica</strong></a>
+<section id="contacto-kaizen" class="contacto"><h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2><div class="fin"><a class="correo" href="mailto:esteban.j.granados@gmail.com">esteban.j.granados@gmail.com</a>
+<p class="ir"><a href="https://github.com/esteban-jgs">GitHub</a><a href="https://www.linkedin.com/in/esteban-granados-sibaja/">LinkedIn</a></p></div></section>
+</main>
+<script src="../pagina.js"></script>
+</body>
+</html>

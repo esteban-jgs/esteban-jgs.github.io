@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ArtísTica: encargos de arte con pagos protegidos</title>
+<meta name="description" content="En un encargo alguien tiene que confiar primero: el cliente que paga sin ver la obra o el artista que trabaja sin cobrar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://esteban-jgs.github.io/artistica/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://esteban-jgs.github.io/artistica/">
+<meta property="og:title" content="ArtísTica: encargos de arte con pagos protegidos">
+<meta property="og:description" content="En un encargo alguien tiene que confiar primero: el cliente que paga sin ver la obra o el artista que trabaja sin cobrar.">
+<meta property="og:image" content="https://esteban-jgs.github.io/img/og-artistica.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/caslon-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<noscript><style>figure:not(:has(img)),#idioma{display:none!important}</style></noscript>
+</head>
+<body class="interior" data-title-es="ArtísTica: encargos de arte con pagos protegidos" data-title-en="ArtísTica: art commissions with protected payments">
+<a class="saltar" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<nav id="menu" aria-label="Principal"><a class="yo" href="../">Esteban Granados</a><a href="../#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a><a href="../#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="../#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a><button id="idioma" type="button"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button></nav>
+<header class="portada">
+  <h1 style="view-transition-name:t-artistica">ArtísTica</h1>
+  <div class="datos"><p class="que"><span lang="es">Encargos de arte con pagos protegidos.</span><span lang="en">Art commissions with protected payments.</span></p><dl class="ficha"><div><dt><span lang="es">Mi parte</span><span lang="en">My part</span></dt><dd><span lang="es">Todo el backend</span><span lang="en">The whole backend</span></dd></div><div><dt><span lang="es">Equipo</span><span lang="en">Team</span></dt><dd><span lang="es">2 personas, 2026</span><span lang="en">2 people, 2026</span></dd></div><div><dt><span lang="es">Con</span><span lang="en">With</span></dt><dd>Python, FastAPI, PostgreSQL</dd></div></dl><p class="ir"><a href="https://github.com/esteban-jgs/artistica-app"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></p></div>
+</header>
+<main id="contenido">
+<figure class="lamina escena"><div class="marco"><img src="../img/artistica-panel.webp" width="2200" height="1375" decoding="async" alt="Panel de moderación con consultas, pedidos y dinero cobrado" data-en="Moderation panel with inquiries, orders and money collected"></div>
+  <div class="tels" tabindex="0" role="group" aria-label="ArtísTica"><div class="tel"><img src="../img/artistica-explorar.webp" width="760" height="1645" decoding="async" alt="Galería de artistas en la app" data-en="Artist gallery in the app"></div><div class="tel"><img src="../img/artistica-encargo.webp" width="760" height="1645" decoding="async" alt="Un encargo con su vista previa y sus pagos" data-en="A commission with its preview and payments"></div><div class="tel"><img src="../img/artistica-perfil.webp" width="760" height="1645" decoding="async" alt="Perfil de un artista con sus servicios y su portafolio" data-en="An artist profile with services and portfolio"></div></div>
+  <figcaption><span lang="es">Panel y app sobre mi API, con datos de prueba. Las pantallas son de mi compañero.</span><span lang="en">Panel and app on my API, with test data. The screens are by my teammate.</span></figcaption></figure>
+<section class="problema"><h2><span lang="es">El problema</span><span lang="en">The problem</span></h2><div class="eje"><figure data-f="artistica"><div role="img"></div><figcaption><span lang="es">El sistema. En vino, mi parte.</span><span lang="en">The system. In wine red, my part.</span></figcaption></figure><div class="texto"><p class="voz"><span lang="es">En un encargo alguien tiene que confiar primero: el cliente que paga sin ver la obra o el artista que trabaja sin cobrar.</span><span lang="en">In a commission someone has to trust first: the client who pays without seeing the piece, or the artist who works without being paid.</span></p><p><span lang="es">ArtísTica parte el pago. Un anticipo arranca el trabajo. El saldo se autoriza al ver la vista previa y se cobra cuando el cliente aprueba.</span><span lang="en">ArtísTica splits the payment. A deposit starts the work. The balance is authorized on seeing the preview and charged when the client approves.</span></p></div></div></section>
+<section><h2><span lang="es">Por dentro</span><span lang="en">Inside</span></h2><figure class="lamina" data-g="encargo" style="margin:0"><div role="img"></div><figcaption><span lang="es">Todo lo que le puede pasar a un encargo. En vino, los dos pasos en los que paga el cliente.</span><span lang="en">Everything that can happen to a commission. In wine red, the two steps where the client pays.</span></figcaption></figure></section>
+<section><h2><span lang="es">Tres decisiones</span><span lang="en">Three decisions</span></h2>
+<article class="decision eje"><div class="texto"><h3><span lang="es">Las reglas no conocen la base de datos</span><span lang="en">The rules know nothing about the database</span></h3><p><span lang="es">El motor de pedidos recibe valores y devuelve valores. No sabe de la base, de la pasarela ni del reloj, así que se prueba sin montar nada. Una prueba compara la tabla completa con la del negocio.</span><span lang="en">The order engine takes values and returns values. It knows nothing about the database, the gateway or the clock, so it is tested without setting anything up. One test checks the full table against the business rules.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">quien lo llama tiene que reunir todos los hechos antes de preguntar.</span><span lang="en">the caller has to gather every fact before asking.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/artistica-app/blob/238dc1cdc9ba7f10a38c711d5aed45eddb358b1e/backend/src/domain/pedidos.py#L45"><span lang="es">Ver el código</span><span lang="en">View the code</span></a><a href="https://github.com/esteban-jgs/artistica-app/blob/238dc1cdc9ba7f10a38c711d5aed45eddb358b1e/backend/tests/test_dominio_pedidos.py#L90"><span lang="es">Ver la prueba</span><span lang="en">See the test</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0"><i># (tipos, desde, hacia)</i>
+((T.ENCARGO,), (E.ANTICIPO_PAGADO,), (E.EN_PROCESO,)),
+((T.ENCARGO,), (E.EN_PROCESO,), (E.VISTA_PREVIA_ENTREGADA,)),
+<b>((T.ENCARGO,), (E.VISTA_PREVIA_ENTREGADA,), (E.SALDO_PAGADO,)),</b>
+((T.EVENTO,), (E.ANTICIPO_PAGADO,), (E.SALDO_PAGADO,)),</pre></div><small>domain/pedidos.py</small></div></article>
+<article class="decision eje"><div class="texto"><h3><span lang="es">Reintentar no cobra dos veces</span><span lang="en">Retrying never charges twice</span></h3><p><span lang="es">Cada movimiento de dinero viaja con una llave propia. Si la red falla y se repite, la pasarela responde lo mismo y no cobra de nuevo.</span><span lang="en">Every movement of money travels with its own key. If the network fails and it is sent again, the gateway gives the same answer and does not charge again.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">la misma llave con otro monto se rechaza.</span><span lang="en">the same key with a different amount is rejected.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/artistica-app/blob/238dc1cdc9ba7f10a38c711d5aed45eddb358b1e/backend/src/services/contratacion.py#L441"><span lang="es">Ver el código</span><span lang="en">View the code</span></a><a href="https://github.com/esteban-jgs/artistica-app/blob/238dc1cdc9ba7f10a38c711d5aed45eddb358b1e/backend/tests/test_pasarela_contrato.py#L195"><span lang="es">Ver la prueba</span><span lang="en">See the test</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0">primero = await pasarela.cobrar(solicitud(cuenta, "k-1"))
+segundo = await pasarela.cobrar(solicitud(cuenta, "k-1"))
+
+<b>assert segundo == primero</b>
+<b>assert pasarela.total_cobros == 1</b></pre></div><small>tests/test_pasarela_contrato.py</small></div></article>
+<article class="decision eje"><div class="texto"><h3><span lang="es">La cola vive en la misma base</span><span lang="en">The queue lives in the same database</span></h3><p><span lang="es">Las miniaturas y la revisión de imágenes esperan en una tabla de PostgreSQL. Cada proceso toma un trabajo y salta los que ya tomó otro. Si muere a medias, el trabajo vuelve a la cola.</span><span lang="en">Thumbnails and image review wait in a PostgreSQL table. Each process takes one job and skips those already taken. If it dies halfway, the job goes back to the queue.</span></p><p class="costo"><em><span lang="es">A cambio,</span><span lang="en">In return,</span></em> <span lang="es">sin trabajos, pregunta a la base cada dos segundos.</span><span lang="en">with no jobs, it asks the database every two seconds.</span></p><p class="ir"><a href="https://github.com/esteban-jgs/artistica-app/blob/238dc1cdc9ba7f10a38c711d5aed45eddb358b1e/backend/src/workers/main.py#L99"><span lang="es">Ver el código</span><span lang="en">View the code</span></a><a href="https://github.com/esteban-jgs/artistica-app/blob/238dc1cdc9ba7f10a38c711d5aed45eddb358b1e/backend/tests/test_worker.py#L178"><span lang="es">Ver la prueba</span><span lang="en">See the test</span></a></p></div><div class="muestra"><div class="marco"><pre tabindex="0">stmt = (
+    select(Job)
+    .where(Job.status == PENDIENTE, Job.run_after &lt;= ahora)
+    .order_by(Job.created_at)
+    .limit(1)
+    <b>.with_for_update(skip_locked=True)</b>
+)</pre></div><small>workers/main.py</small></div></article>
+</section>
+<a class="sigue" href="../utemp/"><span><span lang="es">Siguiente</span><span lang="en">Next</span></span><strong>UTEMP API</strong></a>
+<section id="contacto-artistica" class="contacto"><h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2><div class="fin"><a class="correo" href="mailto:esteban.j.granados@gmail.com">esteban.j.granados@gmail.com</a>
+<p class="ir"><a href="https://github.com/esteban-jgs">GitHub</a><a href="https://www.linkedin.com/in/esteban-granados-sibaja/">LinkedIn</a></p></div></section>
+</main>
+<script src="../pagina.js"></script>
+</body>
+</html>

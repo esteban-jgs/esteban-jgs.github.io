@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://esteban-jgs.github.io/sitemap.xml
