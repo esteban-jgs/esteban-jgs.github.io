@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Esteban Granados, desarrollador backend</title>
+<meta name="description" content="Esteban Granados Sibaja, desarrollador backend en Pérez Zeledón, Costa Rica. Bases de datos, seguridad e infraestructura.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://esteban-jgs.github.io/">
+<meta property="og:title" content="Esteban Granados, desarrollador backend">
+<meta property="og:description" content="Bases de datos, seguridad e infraestructura.">
+<meta property="og:image" content="https://esteban-jgs.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caslon-text.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Caslon Display";src:url(fonts/caslon-display.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Caslon Text";src:url(fonts/caslon-text.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caslon Text";font-style:italic;src:url(fonts/caslon-italica.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--blanco:#f4f1ee;--texto:#d3cdc8;--gris:#98918c;--hilo:#2a2624;--vino:#4e0f1d;--linea:#a33047;--m:clamp(22px,6.4vw,104px);--n:clamp(84px,min(11.6vw,21svh),172px);--barra:52px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--barra)}
+body{margin:0;background:#000;color:var(--texto);font:clamp(16px,15.2px + .14vw,17.5px)/1.7 "Caslon Text",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:400;margin:0}
+h1,h3,.voz{font-family:"Caslon Display","Caslon Text",Georgia,serif;color:var(--blanco)}
+h2,h4,dt,.fecha,figcaption{font:italic 1em/1.7 "Caslon Text",Georgia,serif;color:var(--gris);font-variant-ligatures:none;margin:0}
+h3{font-size:clamp(46px,4.4vw,64px);line-height:.95;letter-spacing:-.025em}
+p,dl,dd,ul,figure{margin:0}ul{padding:0;list-style:none}
+a,button{color:inherit;font:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+a{text-decoration:underline;text-decoration-color:#6b645f;text-decoration-thickness:1px;text-underline-offset:.32em;transition:color .25s,text-decoration-color .25s}
+a:hover,a:active{color:var(--blanco);text-decoration-color:var(--linea)}
+::selection{background:var(--vino);color:#fff}:focus-visible{outline:2px solid var(--blanco);outline-offset:4px}
+.gris{color:var(--gris)}.nb{white-space:nowrap}.ir{display:flex;flex-wrap:wrap;gap:0 24px}.ir a{min-height:44px;display:inline-flex;align-items:center}
+html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none}
+
+/* barra */
+#menu{position:sticky;top:0;z-index:5;height:var(--barra);margin-bottom:calc(var(--barra)*-1);padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .3s}
+#menu.fuera{background:#000}
+#menu a,#menu button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--texto);transition:color .25s}
+#menu a:hover,#menu button:hover,#menu a[aria-current]{color:#fff}
+#menu a[aria-current]{text-decoration:underline;text-decoration-color:var(--linea);text-decoration-thickness:2px;text-underline-offset:.5em}
+
+/* portada */
+#inicio{position:relative;height:min(82svh,740px);min-height:500px;overflow:hidden;padding:0 var(--m);display:flex;flex-direction:column;justify-content:flex-end}
+#inicio::before{content:"";position:absolute;inset:0 0 0 auto;left:calc(var(--m) + var(--n)*2.36);background:var(--vino)}
+@media(max-width:959px){#inicio::before{display:none}h1::before{content:"";position:absolute;z-index:-1;left:calc(var(--n)*2.4);right:calc(var(--m)*-1);bottom:calc(var(--n)*-.2);height:100vh;background:var(--vino)}h1{position:relative;z-index:0}}
+@media(min-width:600px) and (max-width:959px){h1::before{right:auto;width:calc(var(--n)*.96)}}
+@media(max-width:359px){#menu{font-size:14px;padding:0 16px}}
+#inicio>*{position:relative}
+h1{font-size:var(--n);line-height:.8;letter-spacing:-.05em;margin-left:-.04em}h1 span{display:block}
+.datos{margin-top:calc(var(--n)*.4);padding-bottom:18px;max-width:34ch}
+.que{color:var(--blanco);font-size:1.15em;line-height:1.5}
+.datos .gris{margin-top:.7em;color:#b0a8a3}
+
+/* secciones */
+main{display:block}
+section{padding:clamp(84px,13vh,150px) var(--m) 0}
+section>h2{border-top:1px solid var(--hilo);padding-top:14px;margin-bottom:clamp(36px,6vh,62px)}
+#sobre{padding-top:clamp(56px,9vh,104px)}
+.voz{font-size:clamp(25px,2.2vw,32px);line-height:1.3;text-wrap:pretty}
+#sobre p+p{margin-top:1.3em}
+.puesto+.puesto{margin-top:clamp(44px,7vh,72px)}
+.puesto h3{font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.015em}
+.puesto p{margin-top:.6em}.puesto .fecha{margin:0 0 6px}
+.puesto ul{margin-top:1.3em}.puesto li{border-top:1px solid var(--hilo);padding:13px 0 14px}
+.caso+.caso{margin-top:clamp(92px,16vh,170px)}
+.tapa p{margin-top:.9em;color:var(--gris);max-width:40ch}
+figure{margin:34px 0 34px;max-width:400px}
+figure svg{display:block;overflow:visible}
+figure text{font:15px "Caslon Text",Georgia,serif;fill:var(--gris)}figure text.mio{fill:var(--blanco)}
+figure path{fill:none;stroke:#57504c;stroke-width:1}figure path.mio{stroke:var(--linea);stroke-width:2}
+figure g{transition:opacity .5s cubic-bezier(.2,0,0,1)}figure g.lejos{opacity:.7}
+figure path.traza{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s cubic-bezier(.45,0,.2,1) var(--d)}
+figure .punta{opacity:0;transition:opacity .2s var(--d)}
+figure.ya .traza{stroke-dashoffset:0}figure.ya .punta{opacity:1}
+figcaption{margin-top:20px}
+.filas>div+div{margin-top:22px}
+.pie{margin-top:18px}
+.lista li,.tabla>div{border-top:1px solid var(--hilo);padding:14px 0 15px}
+.lista a,.lista b{font-weight:400;color:var(--blanco);min-height:32px;display:inline-flex;align-items:center}
+.lista span span{display:inline}
+#otros{margin-top:clamp(80px,13vh,140px)}#otros h4{margin-bottom:14px}
+
+/* contacto */
+#contacto{margin-top:clamp(96px,15vh,170px);background:var(--vino);min-height:46svh;padding-top:0;padding-bottom:34px;display:flex;flex-direction:column}
+#contacto h2{border-color:#ffffff2e;color:#d9c3c7;border:0;padding-top:26px}
+.correo{font:400 clamp(27px,4vw,60px)/1.15 "Caslon Display",Georgia,serif;letter-spacing:-.015em;color:var(--blanco);text-decoration-color:#ffffff66;overflow-wrap:anywhere}
+.fin{margin-top:auto}#contacto .ir{margin-top:22px;color:var(--blanco)}#contacto a:hover{text-decoration-color:#fff}
+
+@media(min-width:960px){
+:root{--eje:52%}
+.eje{display:grid;grid-template-columns:var(--eje) minmax(0,1fr)}
+#menu{justify-content:flex-start;gap:34px;padding-left:calc(var(--m) + (100% - var(--m)*2)*.52)}
+#menu button{margin-left:auto}
+#inicio::before{right:auto;width:calc(var(--n)*.96)}
+#inicio{padding-bottom:44px}
+.datos{position:absolute!important;left:calc(var(--m) + (100% - var(--m)*2)*.52);bottom:38px;margin:0;padding:0;max-width:38ch}
+#sobre>div,.solo{margin-left:var(--eje)}
+.puesto .fecha{margin:.55em 0 0}
+.tapa{position:sticky;top:calc(var(--barra) + 34px);align-self:start}
+.tabla>div{display:grid;grid-template-columns:138px minmax(0,1fr);gap:22px}
+.fin{padding-left:var(--eje)}.correo{white-space:nowrap;font-size:clamp(30px,3vw,46px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{:root{color-scheme:light}#inicio::before,h1::before{display:none!important}figure text,figure text.mio{fill:#000!important}*{color:#000!important;background:none!important}#menu{display:none}figure text{fill:#000}figure *{opacity:1!important;stroke-dashoffset:0!important}#inicio,#contacto{height:auto;min-height:0}.tapa,.datos{position:static!important}}
+</style>
+<noscript><style>figure,#idioma{display:none!important}</style></noscript>
+</head>
+<body>
+<nav id="menu"><a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a><a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a><a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a><button id="idioma" type="button"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button></nav>
+<header id="inicio">
+  <h1><span>Esteban </span><span>Granados</span></h1>
+  <div class="datos"><p class="que"><span lang="es">Desarrollador backend.<br>Hago que las reglas se cumplan.</span><span lang="en">Backend developer.<br>I make the rules stick.</span></p>
+  <p class="gris"><span lang="es">Pérez Zeledón, Costa Rica.<br>Busco trabajo remoto o en el país.</span><span lang="en">Pérez Zeledón, Costa Rica.<br>Looking for work in Costa Rica or remote.</span></p>
+  <p class="ir"><a href="mailto:esteban.j.granados@gmail.com"><span lang="es">Correo</span><span lang="en">Email</span></a><a href="https://github.com/esteban-jgs">GitHub</a><a href="https://www.linkedin.com/in/esteban-granados-sibaja/">LinkedIn</a></p></div>
+</header>
+<main>
+<section id="sobre"><div>
+  <p class="voz"><span lang="es">En Argana reforcé la seguridad de un backend de facturación electrónica y corregí pagos duplicados y fallos de permisos en un ERP. Me da orgullo encontrar el error de lógica que nadie entendía y dejar un sistema que cueste atacar.</span><span lang="en">At Argana I hardened an <span class="nb">e-invoicing</span> backend and fixed duplicate payments and permission bugs in an ERP. I'm proud when I find the logic error nobody understood and leave a system that's hard to exploit.</span></p>
+  <p><span lang="es">Leo todo antes de tocarlo, respaldo cada cambio con pruebas e insisto hasta que aguante de verdad. Prefiero lo que hay detrás de la pantalla: servidores, redes, seguridad e infraestructura.</span><span lang="en">I read the whole thing before I touch it, back changes with tests, and iterate until it actually holds up. I'd rather work behind the scenes: servers, networks, security and infrastructure.</span></p>
+  <p><span lang="es">Terminé Ingeniería en Sistemas de Información en la Universidad Nacional de Costa Rica en noviembre de 2026 y recibo el título en mayo de 2027. Hablo español e inglés B1.</span><span lang="en">I finished my Information Systems Engineering coursework at Universidad Nacional de Costa Rica in November 2026 and receive my degree in May 2027. I speak Spanish and B1 English.</span></p>
+  <p class="gris"><span lang="es"><em>Ahora, diciembre de 2026.</em> Estoy armando en C# y .NET un procesador de facturas electrónicas sobre Azure, con la infraestructura en Terraform.</span><span lang="en"><em>Now, December 2026.</em> I'm building an <span class="nb">e-invoice</span> processor in C# and .NET on Azure, with the infrastructure in Terraform.</span></p>
+</div></section>
+<section id="experiencia"><h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
+<article class="puesto eje"><p class="fecha"><span lang="es">Julio a noviembre de 2026</span><span lang="en">July to November 2026</span></p><div><h3><span lang="es">Analista de software en Argana</span><span lang="en">Software analyst at Argana</span></h3><p class="gris"><span lang="es">Práctica en I+D, remoto. Un backend multi-tenant de facturación electrónica y un ERP modular, en TypeScript y NestJS.</span><span lang="en">R&amp;D internship, remote. A multi-tenant <span class="nb">e-invoicing</span> backend and a modular ERP, in TypeScript and NestJS.</span></p><ul><li><span lang="es">Reforcé la seguridad de la facturación: cada empresa lee solo sus filas (row-level security), las firmas se validan (<span class="nb">XAdES-XL</span>) y se bloquean ataques por XML y por URL (XXE, SSRF). Delante, límites de peticiones y un WAF.</span><span lang="en">I hardened the <span class="nb">e-invoicing</span> backend: each company reads only its own rows (row-level security), signatures are validated (<span class="nb">XAdES-XL</span>), and XML and URL attacks are blocked (XXE, SSRF). Rate limits and a WAF sit in front.</span></li><li><span lang="es">Audité el núcleo del ERP y corregí fallos críticos de sesión, permisos y pagos duplicados.</span><span lang="en">I audited the ERP core and fixed critical session, permission and duplicate-payment bugs.</span></li><li><span lang="es">Reparé un pipeline de CI que dejaba pasar cambios rotos e hice obligatorias las pruebas E2E.</span><span lang="en">I repaired a CI pipeline that was letting broken changes pass, and made E2E tests required.</span></li><li><span lang="es">Construí facturación masiva, cobros y cajas con Claude Code: primero las pruebas, y revisión humana de lo que escribe la IA.</span><span lang="en">I built bulk billing, collections and cashier features with Claude Code: tests first, and human review of what the AI writes.</span></li><li><span lang="es">El último mes coordiné al equipo de módulos: 11 entregas en 4 semanas, todas integradas antes de la fecha.</span><span lang="en">In the final month I coordinated the modules team: 11 deliverables in 4 weeks, all merged before the deadline.</span></li></ul></div></article>
+<article class="puesto eje"><p class="fecha"><span lang="es">2024 a 2026</span><span lang="en">2024 to 2026</span></p><div><h3><span lang="es">Tutor de programación y mentor líder</span><span lang="en">Programming tutor and lead mentor</span></h3><p class="gris"><span lang="es">Universidad Nacional de Costa Rica. Siete grupos de 15 a 20 estudiantes en C++, Java, PL/SQL y servicios REST y SOAP.</span><span lang="en">Universidad Nacional de Costa Rica. Seven groups of 15 to 20 students in C++, Java, PL/SQL, and REST and SOAP services.</span></p></div></article>
+<article class="puesto eje"><p class="fecha"><span lang="es">2024 a 2025</span><span lang="en">2024 to 2025</span></p><div><h3><span lang="es">Instructor de computación</span><span lang="en">Computer instructor</span></h3><p class="gris"><span lang="es">UNAPAM, Universidad Nacional. Cuatro cursos para personas adultas mayores.</span><span lang="en">UNAPAM, Universidad Nacional. Four courses for older adults.</span></p></div></article>
+</section>
+<section id="proyectos"><h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+<article class="caso eje">
+  <div class="tapa"><h3>ArtísTica</h3><p><span lang="es">Encargos de arte con pagos protegidos. Python, FastAPI, PostgreSQL y Docker. Proyecto de curso, equipo&nbsp;de&nbsp;2, 2026.</span><span lang="en">Art commissions with protected payments. Python, FastAPI, PostgreSQL and Docker. Course project, team&nbsp;of&nbsp;2, 2026.</span></p>
+  <figure data-f="artistica"><div role="img"></div><figcaption><span lang="es">El sistema. En vino, mi parte.</span><span lang="en">The system. In wine red, my part.</span></figcaption></figure></div>
+  <div class="texto"><dl class="filas"><div><dt><span lang="es">El problema</span><span lang="en">The problem</span></dt><dd><span lang="es">En un encargo alguien tiene que confiar primero: el cliente que paga sin ver la obra o el artista que trabaja sin cobrar.</span><span lang="en">In a commission someone has to trust first: the client who pays without seeing the piece, or the artist who works without being paid.</span></dd></div><div data-luz="api pago db cola"><dt><span lang="es">Lo que hice</span><span lang="en">What I did</span></dt><dd><span lang="es">Todo el backend. La API lleva el encargo de cotizado a completado, con disputa y cancelación, y el saldo se autoriza pero no se cobra hasta que el cliente aprueba. Las miniaturas y la revisión de imágenes esperan en una cola dentro de PostgreSQL; si algo falla, se reintenta.</span><span lang="en">The whole backend. The API takes a commission from quoted to completed, with disputes and cancellations, and the balance is authorized but not charged until the client approves. Thumbnails and image review wait in a queue inside PostgreSQL; if something fails, it retries.</span></dd></div><div data-luz="api"><dt><span lang="es">Una decisión</span><span lang="en">One decision</span></dt><dd><span lang="es">Las reglas del pedido no conocen la base de datos, la pasarela ni el reloj. Reciben valores y devuelven valores, así que cada una se prueba aparte.</span><span lang="en">The order rules know nothing about the database, the gateway or the clock. They take values and return values, so each one is tested on its own.</span></dd></div><div data-luz="api pago"><dt><span lang="es">El resultado</span><span lang="en">The result</span></dt><dd><span lang="es">878 pruebas en GitHub Actions. Se puede probar con una pasarela simulada, sin mover dinero real.</span><span lang="en">878 tests on GitHub Actions. It can be tried with a simulated gateway, without moving real money.</span></dd></div></dl><p class="ir pie"><a href="https://github.com/esteban-jgs/artistica-app"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></p></div>
+</article>
+<article class="caso eje">
+  <div class="tapa"><h3>UTEMP API</h3><p><span lang="es">Entregas y notas de cursos universitarios. Java 21, Spring Boot y PostgreSQL. Proyecto de curso, equipo&nbsp;de&nbsp;3.</span><span lang="en">University coursework and grades. Java 21, Spring Boot and PostgreSQL. Course project, team&nbsp;of&nbsp;3.</span></p>
+  <figure data-f="utemp"><div role="img"></div><figcaption><span lang="es">Tres puertas: quién es, qué puede hacer y si el dato es suyo. En vino, mi parte.</span><span lang="en">Three doors: who it is, what they can do, and whether the record is theirs. In wine red, my part.</span></figcaption></figure></div>
+  <div class="texto"><dl class="filas"><div><dt><span lang="es">El problema</span><span lang="en">The problem</span></dt><dd><span lang="es">En un sistema de notas no basta con saber quién entró. Hay que saber de quién es cada registro.</span><span lang="en">In a grading system it isn't enough to know who signed in. You have to know who each record belongs to.</span></dd></div><div data-luz="due serv db rev"><dt><span lang="es">Lo que hice</span><span lang="en">What I did</span></dt><dd><span lang="es">En 2024, la mayor parte de la lógica de negocio, el modelo de datos y una calificación en segundo plano, que propone una nota simulada para que el docente la confirme. En 2026 volví por mi cuenta y le agregué control de acceso por usuario, arreglos de seguridad, migraciones, Docker e integración continua.</span><span lang="en">In 2024, most of the business logic, the data model and a background review that suggests a simulated grade for the teacher to confirm. In 2026 I went back to it on my own and added per-user access control, security fixes, migrations, Docker and CI.</span></dd></div><div data-luz="rol due"><dt><span lang="es">Una decisión</span><span lang="en">One decision</span></dt><dd><span lang="es">Autorizar en dos niveles. El rol dice qué se puede hacer y la regla del dueño dice sobre qué registros. Un estudiante solo ve sus propias notas.</span><span lang="en">Authorize at two levels. The role says what can be done and the owner rule says on which records. A student only sees their own grades.</span></dd></div><div data-luz="tok rol due"><dt><span lang="es">El resultado</span><span lang="en">The result</span></dt><dd><span lang="es">Una cuenta suspendida pierde el acceso al instante, aunque su token siga vigente. Cada regla se prueba contra un PostgreSQL real.</span><span lang="en">A suspended account loses access at once, even if its token is still valid. Every rule is tested against a real PostgreSQL.</span></dd></div></dl><p class="ir pie"><a href="https://github.com/esteban-jgs/utemp-api"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></p></div>
+</article>
+<article class="caso eje">
+  <div class="tapa"><h3>KaizenLang</h3><p><span lang="es">Un lenguaje de programación donde los bloques abren con la palabra <em>ying</em> y cierran con <em>yang</em>. C# y .NET 9. Proyecto de curso, equipo&nbsp;de&nbsp;2.</span><span lang="en">A programming language where blocks open with the word <em>ying</em> and close with <em>yang</em>. C# and .NET 9. Course project, team&nbsp;of&nbsp;2.</span></p>
+  <figure data-f="kaizen"><div role="img"></div><figcaption><span lang="es">Por dónde pasa un programa hasta que corre. En vino, mi parte.</span><span lang="en">What a program goes through before it runs. In wine red, my part.</span></figcaption></figure></div>
+  <div class="texto"><dl class="filas"><div><dt><span lang="es">El problema</span><span lang="en">The problem</span></dt><dd><span lang="es">Para la computadora, un programa es solo texto. Hay que partirlo en palabras, armar las frases, revisar que tengan sentido y ejecutarlas.</span><span lang="en">To a computer, a program is just text. Someone has to split it into words, put the sentences together, check that they make sense and run them.</span></dd></div><div data-luz="lex par sem int"><dt><span lang="es">Lo que hice</span><span lang="en">What I did</span></dt><dd><span lang="es">Esos cuatro pasos: lexer, parser, análisis semántico e intérprete. Si algo está mal, el error dice la línea y la columna.</span><span lang="en">Those four steps: lexer, parser, semantic analysis and interpreter. If something is wrong, the error gives the line and the column.</span></dd></div><div data-luz="ide web con"><dt><span lang="es">Una decisión</span><span lang="en">One decision</span></dt><dd><span lang="es">El núcleo no sabe nada de la interfaz. El IDE de Windows, la versión web y la consola usan el mismo.</span><span lang="en">The core knows nothing about the interface. The Windows IDE, the web version and the console all use the same one.</span></dd></div><div data-luz="web lex par sem int"><dt><span lang="es">El resultado</span><span lang="en">The result</span></dt><dd><span lang="es">Se puede probar en el navegador, sin instalar nada.</span><span lang="en">You can try it in the browser, with nothing to install.</span></dd></div></dl><p class="ir pie"><a href="https://kaizen-project-xi.vercel.app"><span lang="es">Probarlo</span><span lang="en">Try it</span></a><a href="https://github.com/esteban-jgs/kaizen-project"><span lang="es">Ver el código</span><span lang="en">View the code</span></a></p></div>
+</article>
+<div id="otros" class="eje"><h4><span lang="es">También</span><span lang="en">Also</span></h4><ul class="lista">
+<li><a href="https://invictuskids.com">Invictus Kids</a><br><span class="gris"><span lang="es">Plataforma de una guardería, en producción. Hice la base backend del módulo de administración. NestJS, equipo&nbsp;de&nbsp;20.</span><span lang="en">Daycare platform, in production. I built the backend base of the admin module. NestJS, team&nbsp;of&nbsp;20.</span></span></li>
+<li><b>Waste Control</b><br><span class="gris"><span lang="es">Proyecto de curso para la Municipalidad de Pérez Zeledón. Hice vistas y parte de la lógica, y fui el enlace con el cliente. Odoo.</span><span lang="en">A course project for the Municipality of Pérez Zeledón. I built views and part of the logic, and was the link with the client. Odoo.</span></span></li>
+<li><a href="https://github.com/esteban-jgs/thread-tower">ThreadTower</a><br><span class="gris"><span lang="es">Simulación de ascensores que trabajan en paralelo. C#, equipo&nbsp;de&nbsp;2.</span><span lang="en">A simulation of elevators working in parallel. C#, team&nbsp;of&nbsp;2.</span></span></li>
+</ul></div></section>
+<section id="herramientas"><h2><span lang="es">Herramientas</span><span lang="en">Tools</span></h2><dl class="tabla solo">
+<div><dt><span lang="es">Lenguajes</span><span lang="en">Languages</span></dt><dd>Java, C#, TypeScript, Python, C++</dd></div><div><dt><span lang="es">Backend</span><span lang="en">Backend</span></dt><dd>Spring Boot, .NET, NestJS, FastAPI</dd></div><div><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd>PostgreSQL, Oracle PL/SQL, Redis, MongoDB</dd></div><div><dt><span lang="es">Infraestructura</span><span lang="en">Infrastructure</span></dt><dd>Docker, Terraform, GitHub Actions, Linux, Wazuh</dd></div><div><dt><span lang="es">Certificaciones</span><span lang="en">Certifications</span></dt><dd>Scrum Fundamentals (SCRUMstudy), Linux Essentials, English for IT (Cisco NetAcad)</dd></div>
+</dl></section>
+<section id="contacto"><h2><span lang="es">Contacto</span><span lang="en">Contact</span></h2><div class="fin"><a class="correo" href="mailto:esteban.j.granados@gmail.com">esteban.j.granados@gmail.com</a>
+<p class="ir"><a href="https://github.com/esteban-jgs">GitHub</a><a href="https://www.linkedin.com/in/esteban-granados-sibaja/">LinkedIn</a></p></div></section>
+</main>
+<script>
+{
+const raiz=document.documentElement,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+// Diagramas. n: etiquetas [es, en, hecho por mi]; p: [x de 0 a 1, fila, ancla]; l: lineas [de, a, punteada]
+const D={
+ artistica:{es:'La app móvil y el panel llaman a la API; la API usa la pasarela de pago y PostgreSQL; de PostgreSQL sale la cola de trabajos. Son de Esteban la API, PostgreSQL y la cola.',en:'The mobile app and the dashboard call the API; the API uses the payment gateway and PostgreSQL; the job queue comes out of PostgreSQL. The API, PostgreSQL and the queue are by Esteban.',
+  n:{app:['App móvil','Mobile app'],panel:['Panel','Dashboard'],api:['API','API',1],pago:['Pasarela de pago','Payment gateway'],db:['PostgreSQL','PostgreSQL',1],cola:['Cola de trabajos','Job queue',1]},
+  p:{app:[.2,0],panel:[.8,0],api:[.5,1],pago:[.2,2],db:[.8,2],cola:[.8,3]},l:[['app','api'],['panel','api'],['api','pago'],['api','db'],['db','cola']]},
+ utemp:{es:'La solicitud pasa por el token, el rol y el dueño del registro antes de llegar a los servicios, a PostgreSQL y a la calificación. Son de Esteban el dueño, los servicios, PostgreSQL y la calificación.',en:'A request goes through the token, the role and the record owner before the services, PostgreSQL and grading. Owner, services, PostgreSQL and grading are by Esteban.',
+  n:{cli:['Cliente','Client'],tok:['Token','Token'],rol:['Rol','Role'],due:['Dueño','Owner',1],serv:['Servicios','Services',1],db:['PostgreSQL','PostgreSQL',1],rev:['Calificación','Grading',1]},
+  p:{cli:[.5,0],tok:[.5,1],rol:[.5,2],due:[.5,3],serv:[.5,4],db:[.2,5],rev:[.8,5]},l:[['cli','tok'],['tok','rol'],['rol','due'],['due','serv'],['serv','db'],['serv','rev',1]]},
+ kaizen:{es:'Windows, web y consola usan el mismo núcleo: lexer, parser, semántica e intérprete, los cuatro de Esteban.',en:'Windows, web and console use the same core: lexer, parser, semantics and interpreter, all four by Esteban.',
+  n:{ide:['Windows','Windows'],web:['Web','Web'],con:['Consola','Console'],lex:['Lexer','Lexer',1],par:['Parser','Parser',1],sem:['Semántica','Semantics',1],int:['Intérprete','Interpreter',1]},
+  p:{ide:[.14,0],web:[.5,0],con:[.86,0],lex:[.5,1],par:[.5,2],sem:[.5,3],int:[.5,4]},l:[['ide','lex'],['con','lex'],['web','lex'],['lex','par'],['par','sem'],['sem','int']]}
+};
+const nodo=(t,a,c)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(c)e.setAttribute('class',c);return e};
+const camino=q=>{let s=`M${q[0]}`;for(let i=1;i<q.length-1;i++){const[a,b,c]=[q[i-1],q[i],q[i+1]],u=p=>{const d=Math.hypot(p[0]-b[0],p[1]-b[1]),k=Math.min(7,d/2)/(d||1);return[b[0]+(p[0]-b[0])*k,b[1]+(p[1]-b[1])*k]};s+=`L${u(a)}Q${b} ${u(c)}`}return s+`L${q[q.length-1]}`};
+const dibujar=f=>{
+  const d=D[f.dataset.f],caja=f.firstElementChild,W=caja.clientWidth;if(!W)return;
+  const li=raiz.lang==='en'?1:0,paso=56,H=Math.max(...Object.values(d.p).map(v=>v[1]))*paso+30;
+  caja.setAttribute('aria-label',d[raiz.lang]);
+  const s=nodo('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,'aria-hidden':'true'}),c={},med=v=>Math.round(v)+.5;caja.replaceChildren(s);
+  for(const id in d.n){const mio=d.n[id][2],[x,fila]=d.p[id],g=nodo('g',{'data-n':id}),t=nodo('text',{'text-anchor':'middle',y:fila*paso+18},mio?'mio':'');t.textContent=d.n[id][li];g.append(t);s.append(g);
+    const w=t.getComputedTextLength(),cx=Math.min(W-w/2,Math.max(w/2,x*W));t.setAttribute('x',cx);c[id]={cx:med(cx),y:fila*paso+13,mio};
+    if(mio)g.append(nodo('path',{d:`M${cx-w/2} ${fila*paso+25}H${cx+w/2}`},'mio'))}
+  let k=0;for(const[a,b,punto]of d.l){const A=c[a],B=c[b],mio=A.mio&&B.mio,y0=A.y+19,y1=B.y-13,my=med((y0+y1)/2),q=A.cx===B.cx?[[A.cx,y0],[A.cx,y1]]:[[A.cx,y0],[A.cx,my],[B.cx,my],[B.cx,y1]];
+    const g=nodo('g',{'data-a':a,'data-b':b}),l=nodo('path',{d:camino(q),...(punto?{'stroke-dasharray':'2 5'}:mio?{pathLength:1}:{})},(mio?'mio ':'')+(mio?(punto?'punta':'traza'):'')),h=nodo('path',{d:`M${B.cx-4} ${y1-5}L${B.cx} ${y1}L${B.cx+4} ${y1-5}`},mio?'mio punta':'');
+    if(mio){l.style.setProperty('--d',k*280+'ms');h.style.setProperty('--d',k*280+380+'ms');k++}
+    g.append(l,h);mio?s.append(g):s.prepend(g)}
+};
+const figs=[...document.querySelectorAll('figure[data-f]')],todos=()=>{figs.forEach(dibujar);caber()};
+// En pantallas anchas el diagrama acompana la lectura: queda encendido lo que nombra el parrafo
+const casos=[...document.querySelectorAll('.caso')].map(e=>({f:e.querySelector('figure'),d:[...e.querySelectorAll('.filas>div')],u:null}));
+const ancha=matchMedia('(min-width:960px)');
+// Si no cabe entero en la ventana, no se queda fijo ni se atenua
+const caber=()=>{for(const k of casos){const t=k.f.parentNode;k.fijo=ancha.matches&&t.offsetHeight<=innerHeight-86;t.style.position=k.fijo?'':'static'}};
+const luz=()=>{const y=innerHeight*.42;for(const k of casos){let v='';if(k.fijo)for(const r of k.d){const b=r.getBoundingClientRect();if(b.top<=y&&b.bottom+22>y)v=r.dataset.luz||''}
+  if(v===k.u)continue;k.u=v;const on=v?v.split(' '):null;for(const g of k.f.querySelectorAll('g')){const n=g.dataset;g.classList.toggle('lejos',!!on&&!(n.n?on.includes(n.n):on.includes(n.a)&&on.includes(n.b)))}}};
+const ver=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('ya');ver.unobserve(e.target)}},{threshold:.6});
+// Idioma: el guardado, o el del navegador. Lo que se esta leyendo no se mueve de lugar
+let g;try{g=localStorage.getItem('lang')}catch{}
+raiz.lang=g==='es'||g==='en'?g:/^en/i.test(navigator.language)?'en':'es';
+$('idioma').onclick=()=>{const m=[...document.querySelectorAll('#sobre p,main article,main li,main .filas>div,main section')].find(e=>{const r=e.getBoundingClientRect();return r.top>=50&&r.top<innerHeight}),y=m?.getBoundingClientRect().top;
+  raiz.lang=raiz.lang==='es'?'en':'es';for(const k of casos)k.u=null;todos();if(m&&scrollY>200)scrollBy({top:m.getBoundingClientRect().top-y,behavior:'instant'});leer();try{localStorage.setItem('lang',raiz.lang)}catch{}};
+// Entre secciones, un corte breve desde el negro
+const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+$('menu').addEventListener('click',e=>{if(e.target.closest('a')&&!quieto.matches)document.querySelector('main').animate([{opacity:0},{opacity:1}],{duration:340,easing:'cubic-bezier(.2,0,0,1)'})});
+const enl=[...$('menu').querySelectorAll('a')],sec=enl.map(a=>document.querySelector(a.hash));
+const leer=()=>{luz();$('menu').classList.toggle('fuera',$('inicio').getBoundingClientRect().bottom<60);let i=-1;sec.forEach((s,k)=>{if(s.getBoundingClientRect().top<=innerHeight*.4)i=k});if(scrollY+innerHeight>=raiz.scrollHeight-4)i=2;enl.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',leer,{passive:true});
+let ancho=0;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;for(const k of casos)k.u=null;todos()}caber();leer()});
+const listo=()=>{todos();for(const f of figs)ver.observe(f);leer()};
+document.fonts?document.fonts.load('15px "Caslon Text"').then(listo,listo):listo();
+}
+</script>
+</body>
+</html>
