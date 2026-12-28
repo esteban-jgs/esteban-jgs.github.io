@@ -82,5 +82,5 @@ const leer=()=>{const v=document.querySelector('.vista:not([hidden]) .portada')|
 addEventListener('scroll',leer,{passive:true});
 let ancho=0;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;todos()}leer()});
 const listo=()=>{todos();for(const f of [...figs,...grs])ver.observe(f);leer()};
-document.fonts?document.fonts.load('15px "Caslon Text"').then(listo,listo):listo();
+document.fonts?document.fonts.load('15px "Archivo"').then(listo,listo):listo();
 }
