@@ -36,12 +36,12 @@ const G={
    l:[['cot','rec','b','t'],['ant','can','b','t',0,0,0,.42],['pro','can','b','t'],['vis','can','b','t',0,-12,0,.42],['vis','dis','b','t',0,12,-16,.42],['sal','dis','b','t',0,8,8],['dis','can','l','r'],['dis','com','r','b'],['cot','ant','r','l',1],['ant','pro','r','l'],['pro','vis','r','l'],['vis','sal','r','l',1],['sal','com','r','l']]},
   v:{x:[.24,.8],paso:72,p:{cot:[0,0],ant:[0,1],pro:[0,2],vis:[0,3],sal:[0,4],com:[0,5],rec:[1,0],can:[1,2],dis:[1,4]},
    l:[['cot','rec','r','l'],['ant','can','r','t'],['pro','can','r','l'],['vis','can','r','b',0,-5,-14],['vis','dis','r','t',0,5,-14],['sal','dis','r','l'],['dis','can','t','b',0,14,14],['dis','com','b','r'],['cot','ant','b','t',1],['ant','pro','b','t'],['pro','vis','b','t'],['vis','sal','b','t',1],['sal','com','b','t']]}},
- modelo:{es:'Universidad, facultad, departamento, curso, tarea, entrega y nota, en ese orden. El usuario se une con el curso que imparte, con su matrícula, con sus entregas y con sus notificaciones.',en:'University, faculty, department, course, assignment, submission and grade, in that order. The user is tied to the course they teach, their enrollment, their submissions and their notifications.',
-  n:{uni:['Universidad','University'],fac:['Facultad','Faculty'],dep:['Departamento','Department'],cur:['Curso','Course'],tar:['Tarea','Assignment'],ent:['Entrega','Submission'],not:['Nota','Grade'],mat:['Matrícula','Enrollment'],usu:['Usuario','User'],avi:['Notificación','Notification']},g:[],
-  a:{c:7,paso:112,p:{uni:[0,0],fac:[1,0],dep:[2,0],cur:[3,0],tar:[4,0],ent:[5,0],not:[6,0],mat:[3,1],usu:[4,1],avi:[4,2]},
-   l:[['uni','fac','r','l'],['fac','dep','r','l'],['dep','cur','r','l'],['cur','tar','r','l'],['tar','ent','r','l'],['ent','not','r','l'],['cur','mat','b','t',0,-10,-10],['usu','cur','t','b',1,0,14,.5],['usu','mat','l','r',1],['usu','ent','r','b',1],['usu','avi','b','t',1]]},
-  v:{x:[.2,.58,.86],paso:64,p:{uni:[0,0],fac:[0,1],dep:[0,2],cur:[0,3],tar:[0,4],ent:[0,5],not:[0,6],mat:[2,4],usu:[1,5],avi:[1,6]},
-   l:[['uni','fac','b','t'],['fac','dep','b','t'],['dep','cur','b','t'],['cur','tar','b','t'],['tar','ent','b','t'],['ent','not','b','t'],['cur','mat','r','t'],['usu','cur','t','r',1,0,7],['usu','mat','r','b',1],['usu','ent','l','r',1],['usu','avi','b','t',1]]}},
+ modelo:{es:'Curso, tarea, entrega y nota, en ese orden. El usuario se une con el curso que imparte, con su matrícula, con sus entregas y con sus notificaciones.',en:'Course, assignment, submission and grade, in that order. The user is tied to the course they teach, their enrollment, their submissions and their notifications.',
+  n:{cur:['Curso','Course'],tar:['Tarea','Assignment'],ent:['Entrega','Submission'],not:['Nota','Grade'],mat:['Matrícula','Enrollment'],usu:['Usuario','User'],avi:['Notificación','Notification']},g:[],
+  a:{c:4,paso:112,p:{cur:[0,0],tar:[1,0],ent:[2,0],not:[3,0],mat:[0,1],usu:[1,1],avi:[1,2]},
+   l:[['cur','tar','r','l'],['tar','ent','r','l'],['ent','not','r','l'],['cur','mat','b','t',0,-10,-10],['usu','cur','t','b',1,0,14,.5],['usu','mat','l','r',1],['usu','ent','r','b',1],['usu','avi','b','t',1]]},
+  v:{x:[.2,.58,.86],paso:64,p:{cur:[0,0],tar:[0,1],ent:[0,2],not:[0,3],mat:[2,1],usu:[1,2],avi:[1,3]},
+   l:[['cur','tar','b','t'],['tar','ent','b','t'],['ent','not','b','t'],['cur','mat','r','t'],['usu','cur','t','r',1,0,7],['usu','mat','r','b',1],['usu','ent','l','r',1],['usu','avi','b','t',1]]}},
  arbol:{es:'Árbol de sintaxis: Return, Expression con n, por, y FunctionCall; FunctionCall lleva factorial y Arguments; Arguments lleva otra Expression con n, menos, 1.',en:'Syntax tree: Return, an Expression with n, times and a FunctionCall; the FunctionCall holds factorial and Arguments; Arguments holds another Expression with n, minus, 1.',
   n:{ret:['Return'],ex:['Expression'],n:['n'],por:['*'],fc:['FunctionCall'],fa:['factorial'],ar:['Arguments'],ey:['Expression'],m:['n'],me:['-'],u:['1']},g:['ret','ex','fc','ar','ey'],
   v:{x:[.06,.2,.32,.4,.48,.66,.68,.84,.94],paso:66,p:{ret:[2,0],ex:[2,1],n:[0,2],por:[1,2],fc:[5,2],fa:[3,3],ar:[7,3],ey:[7,4],m:[5,5],me:[7,5],u:[8,5]},
@@ -66,7 +66,7 @@ const grafo=f=>{
     f.dataset.g==='arbol'?s.prepend(l):vino?s.append(l,h):s.prepend(l,h)}
 };
 const figs=[...document.querySelectorAll('figure[data-f]')],grs=[...document.querySelectorAll('figure[data-g]')],todos=()=>{for(const i of document.images){i.dataset.es??=i.alt;i.alt=i.dataset[raiz.lang]??i.alt}figs.forEach(dibujar);grs.forEach(grafo);const h=document.querySelector('.vista:not([hidden])')||document.body;document.title=h.dataset[raiz.lang==='en'?'titleEn':'titleEs']||document.title};
-const ver=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('ya');ver.unobserve(e.target)}},{threshold:.5});
+const ver=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('ya');ver.unobserve(e.target)}},{threshold:.35});
 // Idioma: el guardado, o el del navegador. Lo que se esta leyendo no se mueve de lugar
 let g;try{g=localStorage.getItem('lang')}catch{}
 raiz.lang=g==='es'||g==='en'?g:/^en/i.test(navigator.language)?'en':'es';
@@ -75,12 +75,17 @@ $('idioma').onclick=()=>{const m=[...document.querySelectorAll('#sobre p,main ar
 // Entre secciones, un corte breve desde el negro
 const quieto=matchMedia('(prefers-reduced-motion:reduce)'),menu=$('menu');
 menu.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&!quieto.matches&&!document.body.classList.contains('interior')&&document.querySelector(a.hash||'#_'))(document.querySelector('.vista:not([hidden]) main')||document.querySelector('main')).animate([{opacity:0},{opacity:1}],{duration:340,easing:'cubic-bezier(.2,0,0,1)'})});
-const enl=[...menu.querySelectorAll('a:not(.yo)')],sec=enl.map(a=>document.getElementById(a.hash.slice(1)));
-const leer=()=>{const v=document.querySelector('.vista:not([hidden]) .portada')||document.querySelector('.portada');menu.classList.toggle('fuera',v.getBoundingClientRect().bottom<60);let i=-1;
-  if(document.body.classList.contains('interior'))i=1;else{sec.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<=innerHeight*.4)i=k});if(scrollY+innerHeight>=raiz.scrollHeight-4)i=2}
+const enl=[...menu.querySelectorAll('a:not(.yo)')],sec=enl.map(a=>document.getElementById(a.hash.slice(1))),alto=e=>e?e.getBoundingClientRect().top:1e9;
+const visible=s=>[...document.querySelectorAll(s)].find(e=>e.getClientRects().length);
+const leer=()=>{menu.classList.toggle('fuera',visible('.portada').getBoundingClientRect().bottom<60);let i=-1;
+  if(document.body.classList.contains('interior'))i=visible('.decision')?1:-1;else{sec.forEach((s,k)=>{if(alto(s)<=innerHeight*.4)i=k});if(i===1&&alto($('herramientas'))<=innerHeight*.4)i=-1;if(scrollY+innerHeight>=raiz.scrollHeight-4)i=2}
   enl.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+// Copiar el correo. Sin JS el boton no aparece y queda el enlace
+for(const c of document.querySelectorAll('.copiar')){let q;c.hidden=false;c.onclick=async()=>{const x=c.closest('.fin').querySelector('.correo'),e=x.textContent;
+  try{await navigator.clipboard.writeText(e)}catch{const s=getSelection();s.selectAllChildren(x);if(!document.execCommand('copy'))return;s.removeAllRanges()}
+  c.classList.add('ok');c.nextElementSibling.textContent=raiz.lang==='en'?'Email copied':'Correo copiado';clearTimeout(q);q=setTimeout(()=>{c.classList.remove('ok');c.nextElementSibling.textContent=''},1600)}}
 addEventListener('scroll',leer,{passive:true});
 let ancho=0;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;todos()}leer()});
-const listo=()=>{todos();for(const f of [...figs,...grs])ver.observe(f);leer()};
+const listo=()=>{todos();for(const f of [...grs,...document.querySelectorAll('.sesion')])ver.observe(f);leer()};
 document.fonts?document.fonts.load('15px "Archivo"').then(listo,listo):listo();
 }
