@@ -65,7 +65,7 @@ const grafo=f=>{
     if(vino){l.style.setProperty('--d',n*280+'ms');h.style.setProperty('--d',n*280+380+'ms');n++}
     f.dataset.g==='arbol'?s.prepend(l):vino?s.append(l,h):s.prepend(l,h)}
 };
-const figs=[...document.querySelectorAll('figure[data-f]')],grs=[...document.querySelectorAll('figure[data-g]')],todos=()=>{for(const i of document.images){i.dataset.es??=i.alt;i.alt=i.dataset[raiz.lang]}figs.forEach(dibujar);grs.forEach(grafo);const h=document.querySelector('.vista:not([hidden])')||document.body;document.title=h.dataset[raiz.lang==='en'?'titleEn':'titleEs']||document.title};
+const figs=[...document.querySelectorAll('figure[data-f]')],grs=[...document.querySelectorAll('figure[data-g]')],todos=()=>{for(const i of document.images){i.dataset.es??=i.alt;i.alt=i.dataset[raiz.lang]??i.alt}figs.forEach(dibujar);grs.forEach(grafo);const h=document.querySelector('.vista:not([hidden])')||document.body;document.title=h.dataset[raiz.lang==='en'?'titleEn':'titleEs']||document.title};
 const ver=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('ya');ver.unobserve(e.target)}},{threshold:.5});
 // Idioma: el guardado, o el del navegador. Lo que se esta leyendo no se mueve de lugar
 let g;try{g=localStorage.getItem('lang')}catch{}
